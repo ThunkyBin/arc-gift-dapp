@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arc Gift dApp</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Arc Network demo</p>
+          <h1>Gift Composer</h1>
+          <p class="intro">
+            Create wallet-ready gift notes, preview the result, and keep a local
+            history for testing an onchain gift flow.
+          </p>
+        </div>
+        <div class="gift-visual" aria-hidden="true">
+          <div class="gift-lid"></div>
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="giftForm" class="panel">
+          <h2>New Gift</h2>
+          <label for="recipient">Recipient wallet</label>
+          <input id="recipient" name="recipient" placeholder="0x..." autocomplete="off" />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write a short gift note"></textarea>
+
+          <label for="style">Gift style</label>
+          <select id="style" name="style">
+            <option value="classic">Classic</option>
+            <option value="bright">Bright</option>
+            <option value="calm">Calm</option>
+          </select>
+
+          <button type="submit">Create gift</button>
+          <p id="statusMessage" class="status-message" role="status"></p>
+        </form>
+
+        <section class="panel">
+          <div class="list-header">
+            <h2>Gift History</h2>
+            <button id="clearButton" type="button">Clear</button>
+          </div>
+          <div id="giftList" class="gift-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

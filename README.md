@@ -24,7 +24,22 @@ another wallet address.
 - Tailwind CSS for styling
 - ethers or viem for wallet interaction
 
+## Run Locally
+
+This project is a dependency-free static web app.
+
+```bash
+python -m http.server 4188
+```
+
+Open:
+
+```text
+http://127.0.0.1:4188/
+```
+
 ## Current Status
 
-This repository currently documents the product direction. Implementation can
-start with a minimal frontend and then add smart-contract or transaction flows.
+The current version includes a local gift composer, wallet address validation,
+gift style selection, and local browser history. A future version can connect
+the flow to a smart contract or wallet transaction.

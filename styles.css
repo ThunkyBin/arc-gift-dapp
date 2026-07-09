@@ -1,0 +1,271 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --line: #d8deea;
+  --text: #172033;
+  --muted: #667188;
+  --arc: #3457d5;
+  --accent: #13a37f;
+  --warn: #b93434;
+  --shadow: 0 18px 48px rgba(25, 34, 54, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 42px;
+}
+
+.hero,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 24px;
+  min-height: 250px;
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--arc);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 14px;
+  font-size: clamp(34px, 6vw, 68px);
+  line-height: 0.98;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+
+.intro {
+  max-width: 620px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.gift-visual {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  justify-self: center;
+}
+
+.gift-box,
+.gift-lid,
+.gift-ribbon {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 8px;
+}
+
+.gift-box {
+  bottom: 20px;
+  width: 150px;
+  height: 110px;
+  background: var(--arc);
+}
+
+.gift-lid {
+  top: 28px;
+  width: 168px;
+  height: 42px;
+  background: var(--accent);
+}
+
+.gift-ribbon {
+  top: 28px;
+  width: 32px;
+  height: 152px;
+  background: #f3c743;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+input,
+select {
+  height: 42px;
+  padding: 0 12px;
+}
+
+textarea {
+  resize: vertical;
+  padding: 10px 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--arc);
+  box-shadow: 0 0 0 3px rgba(52, 87, 213, 0.14);
+}
+
+form button,
+.list-header button {
+  min-height: 40px;
+  border-radius: 6px;
+  background: var(--arc);
+  color: #fff;
+  font-weight: 800;
+}
+
+form button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.list-header h2 {
+  margin-bottom: 0;
+}
+
+.list-header button {
+  padding: 0 14px;
+  background: var(--warn);
+}
+
+.gift-list {
+  display: grid;
+  gap: 10px;
+}
+
+.gift-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+}
+
+.gift-card.bright {
+  border-color: #f3c743;
+  background: #fff9df;
+}
+
+.gift-card.calm {
+  border-color: #a7d8d1;
+  background: #eefaf8;
+}
+
+.gift-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+}
+
+.gift-card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.status-message,
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-message {
+  min-height: 20px;
+  margin: 10px 0 0;
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-visual {
+    width: 150px;
+    height: 150px;
+  }
+}
